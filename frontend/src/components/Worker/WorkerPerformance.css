@@ -1,0 +1,560 @@
+/* ============================================================
+   WorkerPerformance.css — Karmika Performance Analytics
+   Consistent with Karmika dashboard style system
+   ============================================================ */
+
+/* ─── Page ─── */
+.wp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+/* ─── Header ─── */
+.wp-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.wp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wp-header-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wp-page-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.wp-page-sub {
+  font-size: 13.5px;
+  color: #64748b;
+  margin: 2px 0 0;
+}
+
+.wp-back-btn {
+  background: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 13.5px;
+  color: #475569;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+
+.wp-back-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* ─── Loading ─── */
+.wp-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 14px;
+  color: #94a3b8;
+}
+
+.wp-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #059669;
+  border-radius: 50%;
+  animation: wpSpin 0.7s linear infinite;
+}
+
+@keyframes wpSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Card base ─── */
+.wp-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 22px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.wp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.wp-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-card-badge {
+  background: #ecfdf5;
+  color: #059669;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.wp-link-btn {
+  background: none;
+  border: none;
+  color: #059669;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.wp-link-btn:hover {
+  color: #047857;
+  text-decoration: underline;
+}
+
+/* ─── KPI Row ─── */
+.wp-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.wp-kpi-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.wp-kpi-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  transform: translateY(-2px);
+}
+
+.wp-kpi-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.wp-kpi-value {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.wp-kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin-top: 2px;
+}
+
+.wp-kpi-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* ─── Mid Row ─── */
+.wp-mid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* ─── Gauges ─── */
+.wp-gauges-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  text-align: center;
+}
+
+.wp-gauge-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.wp-gauge-svg {
+  overflow: visible;
+}
+
+.wp-gauge-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.wp-gauge-level {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ─── Earnings bar chart ─── */
+.wp-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 12px;
+  height: 160px;
+  padding-top: 24px;
+  position: relative;
+}
+
+.wp-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  position: relative;
+}
+
+.wp-bar-col:hover .wp-bar-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wp-bar-tooltip {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #0f172a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.wp-bar-outer {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.wp-bar-inner {
+  width: 80%;
+  border-radius: 6px 6px 0 0;
+  min-height: 4px;
+  animation: wpBarGrow 0.8s ease forwards;
+  transform-origin: bottom;
+}
+
+@keyframes wpBarGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.wp-bar-label {
+  font-size: 11.5px;
+  color: #64748b;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.wp-chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 160px;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* ─── Bottom Row ─── */
+.wp-bottom-row {
+  display: grid;
+  grid-template-columns: 260px 1fr 240px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ─── Rating card ─── */
+.wp-rating-big {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.wp-rating-num {
+  font-size: 52px;
+  font-weight: 900;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.wp-stars-row {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.wp-rating-count {
+  font-size: 12.5px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.wp-rating-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wp-rbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wp-rbar-star {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+  width: 28px;
+  flex-shrink: 0;
+}
+
+.wp-rbar-track {
+  flex: 1;
+  height: 7px;
+  background: #f1f5f9;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.wp-rbar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.7s ease;
+}
+
+.wp-rbar-count {
+  font-size: 12px;
+  color: #94a3b8;
+  width: 20px;
+  text-align: right;
+}
+
+/* ─── Recent reviews card ─── */
+.wp-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.wp-recent-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.wp-recent-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #059669, #0ea5e9);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wp-recent-body {
+  flex: 1;
+}
+
+.wp-recent-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.wp-recent-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.wp-recent-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.wp-recent-comment {
+  font-size: 12.5px;
+  color: #64748b;
+  margin: 0;
+  font-style: italic;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wp-reviews-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ─── Jobs summary card ─── */
+.wp-job-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wp-job-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wp-job-stat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.wp-job-stat-label {
+  flex: 1;
+  font-size: 13.5px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.wp-job-stat-val {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.wp-jobs-progress-wrap {
+  margin-top: 8px;
+}
+
+.wp-jobs-progress-bar {
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.wp-jobs-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #059669, #34d399);
+  border-radius: 99px;
+  transition: width 0.8s ease;
+}
+
+.wp-jobs-progress-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1100px) {
+  .wp-kpi-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wp-bottom-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .wp-jobs-summary-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .wp-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wp-mid-row {
+    grid-template-columns: 1fr;
+  }
+
+  .wp-gauges-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wp-bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .wp-kpi-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wp-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

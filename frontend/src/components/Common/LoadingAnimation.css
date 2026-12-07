@@ -1,0 +1,125 @@
+/* Karmika Transparent Loading Animation */
+
+.karmika-loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: transparent !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Fullscreen mode for global loading */
+.karmika-loader-container.loader-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+  animation: loaderFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-color-scheme: dark) {
+  .karmika-loader-container.loader-fullscreen {
+    background: rgba(15, 23, 42, 0.75) !important;
+  }
+}
+
+/* Container overlay mode */
+.karmika-loader-container.loader-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(4px);
+  border-radius: inherit;
+  pointer-events: auto;
+  animation: loaderFadeIn 0.2s ease-out forwards;
+}
+
+.karmika-loader-hidden-video {
+  display: none !important;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+.karmika-loader-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent !important;
+  filter: drop-shadow(0 8px 18px rgba(13, 148, 136, 0.18));
+}
+
+.karmika-loader-canvas {
+  display: block;
+  background: transparent !important;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+/* Fallback pulse ring while video buffers */
+.karmika-loader-fallback {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fallback-pulse-ring {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(13, 148, 136, 0.2);
+  border-top-color: #0d9488;
+  border-radius: 50%;
+  animation: fallbackSpin 0.8s linear infinite;
+}
+
+.karmika-loader-text {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: #0f766e;
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 50%, #047857 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: loaderPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes loaderFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fallbackSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loaderPulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}

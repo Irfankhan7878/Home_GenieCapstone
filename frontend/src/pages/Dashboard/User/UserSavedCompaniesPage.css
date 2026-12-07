@@ -1,0 +1,459 @@
+/* ═══════════════════════════════════════════════════════════
+   SAVED COMPANIES PAGE STYLES
+═══════════════════════════════════════════════════════════ */
+
+.usp-root {
+  min-height: 100vh;
+}
+
+/* Override: right col does NOT float up — stays at normal flow */
+.usp-below-hero .usp-right-col {
+  margin-top: 0 !important;
+}
+
+/* ── Below-hero override: wider right column for this page ── */
+.usp-below-hero {
+  grid-template-columns: 1fr 272px !important;
+}
+
+/* ── Right column ── */
+.usp-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 6;
+}
+
+/* ── Section Header ── */
+.usp-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.usp-section-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.usp-section-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0;
+}
+
+.usp-count-badge {
+  background: #e8f5e9;
+  color: #1b6b3a;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 20px;
+  border: 1px solid #c8e6c9;
+}
+
+.usp-manage-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  padding: 7px 16px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.usp-manage-btn:hover {
+  border-color: #1b6b3a;
+  color: #1b6b3a;
+  background: #f4faf6;
+}
+
+/* ── COMPANIES 3-col Grid ── */
+.usp-pros-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ── Individual Pro Card ── */
+.usp-pro-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.usp-pro-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(27, 107, 58, 0.10);
+}
+
+/* Heart button (top-right corner) */
+.usp-heart-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  transition: background 0.15s ease, transform 0.15s ease;
+  padding: 0;
+}
+.usp-heart-btn:hover {
+  background: #fff;
+  transform: scale(1.1);
+}
+.usp-heart-btn--saved {
+  background: #fff0f3;
+}
+
+/* Photo area */
+.usp-pro-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  background: #f4faf6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.usp-pro-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+}
+
+.usp-pro-initials {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* Verified badge — bottom-left of photo area */
+.usp-verified-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255,255,255,0.93);
+  border: 1px solid #c8e6c9;
+  border-radius: 20px;
+  padding: 2px 8px 2px 6px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #1b6b3a;
+  backdrop-filter: blur(4px);
+}
+
+/* Info section */
+.usp-pro-info {
+  padding: 12px 14px 6px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.usp-pro-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.usp-pro-profession {
+  font-size: 0.78rem;
+  color: #475569;
+  margin: 0;
+  font-weight: 500;
+}
+
+.usp-pro-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+.usp-star {
+  color: #f59e0b;
+  font-size: 0.88rem;
+}
+.usp-rating-val {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1b3a2a;
+}
+.usp-rating-count {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.usp-pro-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+
+.usp-pro-price {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin-top: 3px;
+}
+.usp-per-hour {
+  font-size: 0.68rem;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+/* Action buttons */
+.usp-pro-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px 14px 14px;
+}
+
+.usp-msg-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.usp-msg-btn:hover {
+  border-color: #1b6b3a;
+  color: #1b6b3a;
+  background: #f4faf6;
+}
+
+.usp-book-btn {
+  flex: 1;
+  background: #00875a;
+  border: none;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.usp-book-btn:hover {
+  background: #00704a;
+}
+
+/* ── Empty state ── */
+.usp-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  gap: 12px;
+}
+.usp-empty-icon {
+  font-size: 3rem;
+}
+.usp-empty-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1b3a2a;
+  margin: 0;
+}
+.usp-empty-sub {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RIGHT COLUMN CARDS
+═══════════════════════════════════════════════════════════ */
+
+/* 1. Your Saved List Card */
+.usp-saved-list-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.usp-saved-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.usp-saved-list-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.usp-saved-list-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f291e;
+}
+
+.usp-saved-count-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.usp-saved-count {
+  font-size: 2.4rem;
+  font-weight: 900;
+  color: #1b6b3a;
+  line-height: 1;
+}
+
+.usp-saved-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.usp-saved-desc {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* 2. Quick Actions Card */
+.usp-quick-actions-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+}
+
+.usp-qa-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0 0 12px 0;
+}
+
+.usp-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.usp-qa-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 9px 4px;
+  border-bottom: 1px solid #f4faf6;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.14s;
+  border-radius: 8px;
+  text-align: left;
+}
+.usp-qa-row:last-child {
+  border-bottom: none;
+}
+.usp-qa-row:hover {
+  background: #f4faf6;
+}
+
+.usp-qa-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.usp-qa-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1b3a2a;
+  flex: 1;
+}
+
+.usp-qa-danger {
+  color: #ef4444;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .usp-pros-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .usp-pros-grid {
+    grid-template-columns: 1fr;
+  }
+  .usp-below-hero {
+    grid-template-columns: 1fr !important;
+  }
+  .usp-right-col {
+    order: -1;
+  }
+}

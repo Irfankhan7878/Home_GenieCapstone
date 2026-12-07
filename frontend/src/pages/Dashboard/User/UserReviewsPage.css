@@ -1,0 +1,743 @@
+/* ═══════════════════════════════════════════════════════════
+   USER REVIEWS PAGE  (urp-*)
+   Same design tokens as the rest of the dashboard template.
+═══════════════════════════════════════════════════════════ */
+
+.urp-root { min-height: 100vh; }
+
+/* Below-hero: right col at normal flow (not floated up) */
+.urp-below-hero { grid-template-columns: 1fr 272px !important; }
+
+.urp-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  z-index: 6;
+  /* intentionally NO negative margin-top */
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TAB BAR
+═══════════════════════════════════════════════════════════ */
+.urp-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 2px solid #e2e8f0;
+  margin-bottom: 22px;
+}
+
+.urp-tab-btn {
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #64748b;
+  padding: 10px 18px 12px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+.urp-tab-btn:hover { color: #1b3a2a; }
+.urp-tab-btn--active { color: #1b6b3a; font-weight: 700; border-bottom-color: #1b6b3a; }
+
+/* ═══════════════════════════════════════════════════════════
+   SHARE YOUR EXPERIENCE BANNER
+═══════════════════════════════════════════════════════════ */
+.urp-share-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: #edf7f2;
+  border: 1px solid #c8e6c9;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+}
+
+.urp-share-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.urp-share-icon-wrap {
+  width: 52px;
+  height: 52px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(27,107,58,0.10);
+}
+
+.urp-share-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0 0 3px 0;
+}
+.urp-share-sub {
+  font-size: 0.76rem;
+  color: #475569;
+  margin: 0;
+}
+
+.urp-rate-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #1b6b3a;
+  border: none;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.urp-rate-btn:hover { background: #155731; }
+
+/* ═══════════════════════════════════════════════════════════
+   COMPLETED BOOKINGS SECTION
+═══════════════════════════════════════════════════════════ */
+.urp-bookings-header { margin-bottom: 14px; }
+.urp-bookings-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0 0 3px 0;
+}
+.urp-bookings-sub {
+  font-size: 0.76rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Booking list container */
+.urp-booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+  margin-bottom: 24px;
+}
+
+/* Single booking row */
+.urp-booking-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.13s;
+}
+.urp-booking-row:last-child { border-bottom: none; }
+.urp-booking-row:hover { background: #fafcff; }
+
+/* Thumbnail */
+.urp-booking-thumb {
+  width: 66px;
+  height: 66px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+}
+.urp-booking-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.12);
+}
+.urp-booking-thumb-icon {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+/* Info */
+.urp-booking-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.urp-booking-service {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1b6b3a;
+  margin: 0;
+}
+.urp-booking-company {
+  font-size: 0.76rem;
+  color: #475569;
+  margin: 0;
+  font-weight: 500;
+}
+.urp-booking-company2 { color: #94a3b8; font-size: 0.7rem; }
+
+/* Meta (date + location) */
+.urp-booking-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+  min-width: 160px;
+}
+.urp-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: #475569;
+}
+
+/* Write a Review button */
+.urp-write-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1.5px solid #1b6b3a;
+  color: #1b6b3a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.urp-write-btn:hover { background: #e8f5e9; }
+
+/* Reviewed badge (replaces write button after submission) */
+.urp-reviewed-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BETTER FEEDBACK BOTTOM BANNER
+═══════════════════════════════════════════════════════════ */
+.urp-feedback-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: #eaf6ee;
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  border: 1px solid #d4ebd9;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 12px rgba(27,107,58,0.05);
+}
+.urp-feedback-banner-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.urp-feedback-leaf { flex-shrink: 0; display: flex; align-items: center; }
+.urp-feedback-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0 0 4px 0;
+  line-height: 1.25;
+}
+.urp-feedback-sub {
+  font-size: 0.74rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.4;
+  max-width: 340px;
+}
+.urp-feedback-learn-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1b6b3a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 9px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  transition: all 0.18s;
+}
+.urp-feedback-learn-btn:hover {
+  background: #1b6b3a;
+  color: #ffffff;
+  border-color: #1b6b3a;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MY REVIEWS TAB
+═══════════════════════════════════════════════════════════ */
+.urp-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.urp-review-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.urp-review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(27,107,58,0.07);
+}
+
+.urp-review-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.urp-review-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.urp-review-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.10);
+}
+.urp-review-thumb-icon {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+}
+
+.urp-review-card-info { flex: 1; }
+.urp-review-service {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #1b6b3a;
+  margin: 0 0 2px 0;
+}
+.urp-review-company {
+  font-size: 0.74rem;
+  color: #475569;
+  margin: 0 0 4px 0;
+}
+.urp-review-stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.urp-review-date-label {
+  font-size: 0.68rem;
+  color: #94a3b8;
+  margin-left: 8px;
+}
+
+.urp-review-badge-col { flex-shrink: 0; }
+.urp-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+.urp-status-published {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.urp-review-text {
+  font-size: 0.8rem;
+  color: #334155;
+  margin: 0;
+  line-height: 1.5;
+  font-style: italic;
+  padding-left: 62px;
+}
+
+/* Placeholder */
+.urp-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 20px;
+  text-align: center;
+  gap: 10px;
+}
+.urp-placeholder-icon { font-size: 3rem; }
+.urp-placeholder-title { font-size: 1.1rem; font-weight: 800; color: #1b3a2a; margin: 0; }
+.urp-placeholder-sub { font-size: 0.82rem; color: #64748b; margin: 0; max-width: 300px; line-height: 1.5; }
+
+/* ═══════════════════════════════════════════════════════════
+   RIGHT COLUMN CARDS
+═══════════════════════════════════════════════════════════ */
+
+/* 1. Your Reviews Impact Card */
+.urp-impact-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.urp-impact-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.urp-impact-icon-wrap { flex-shrink: 0; display: flex; align-items: center; margin-top: 2px; }
+.urp-impact-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0 0 3px 0;
+}
+.urp-impact-sub { font-size: 0.7rem; color: #475569; margin: 0; line-height: 1.4; }
+
+.urp-impact-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 12px;
+}
+
+.urp-impact-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.urp-stat-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.urp-stat-icon--yellow { background: #fef9c3; }
+.urp-stat-icon--green  { background: #d1fae5; }
+.urp-stat-icon--red    { background: #ffe4ef; }
+
+.urp-stat-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.urp-stat-number {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #0f291e;
+  line-height: 1;
+}
+.urp-stat-label { font-size: 0.7rem; color: #64748b; }
+
+/* 2. Review Tips Card */
+.urp-tips-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.025);
+}
+.urp-tips-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.urp-tips-icon-wrap { flex-shrink: 0; }
+.urp-tips-title { font-size: 0.92rem; font-weight: 800; color: #0f291e; margin: 0; }
+
+.urp-tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.urp-tip-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: #334155;
+  font-weight: 500;
+}
+.urp-tip-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d1fae5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 3. Need Help Card */
+.urp-help-card {
+  background: #edf7f2;
+  border: 1px solid #d4ebd9;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.urp-help-content { display: flex; align-items: flex-start; gap: 12px; }
+.urp-help-icon-wrap { flex-shrink: 0; }
+.urp-help-title { font-size: 0.9rem; font-weight: 800; color: #0f291e; margin: 0 0 3px 0; }
+.urp-help-sub { font-size: 0.7rem; color: #475569; margin: 0; line-height: 1.4; }
+.urp-contact-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1b6b3a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 16px;
+  border-radius: 24px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.15s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.urp-contact-btn:hover { background: #1b6b3a; color: #ffffff; border-color: #1b6b3a; }
+
+/* ═══════════════════════════════════════════════════════════
+   WRITE-A-REVIEW MODAL
+═══════════════════════════════════════════════════════════ */
+.urp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 41, 30, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: urpFadeIn 0.18s ease;
+}
+@keyframes urpFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.urp-modal {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: urpSlideUp 0.22s ease;
+}
+@keyframes urpSlideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.urp-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.urp-modal-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0;
+}
+.urp-modal-close {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #475569;
+  transition: background 0.15s;
+}
+.urp-modal-close:hover { background: #e2e8f0; }
+
+.urp-modal-service-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f4faf6;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.urp-modal-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+}
+.urp-modal-service-name {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0 0 2px 0;
+}
+.urp-modal-company { font-size: 0.74rem; color: #64748b; margin: 0; }
+
+.urp-modal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.urp-modal-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* Interactive star rating */
+.urp-star-row { display: flex; align-items: center; gap: 4px; }
+.urp-star-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  transition: transform 0.1s;
+}
+.urp-star-btn:hover { transform: scale(1.15); }
+
+.urp-rating-desc {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1b6b3a;
+}
+
+.urp-modal-textarea {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  font-family: 'Inter', sans-serif;
+  color: #1b3a2a;
+  resize: vertical;
+  outline: none;
+  line-height: 1.5;
+  transition: border-color 0.15s;
+}
+.urp-modal-textarea:focus { border-color: #1b6b3a; box-shadow: 0 0 0 3px rgba(27,107,58,0.10); }
+.urp-modal-textarea::placeholder { color: #94a3b8; }
+
+.urp-char-count { font-size: 0.68rem; color: #94a3b8; align-self: flex-end; }
+
+.urp-modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 14px;
+}
+.urp-modal-cancel {
+  background: #f1f5f9;
+  border: none;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.urp-modal-cancel:hover { background: #e2e8f0; }
+
+.urp-modal-submit {
+  background: #1b6b3a;
+  border: none;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 10px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.urp-modal-submit:hover:not(:disabled) { background: #155731; }
+.urp-modal-submit:disabled { background: #c8e6c9; cursor: not-allowed; }
+
+/* ── Responsive ── */
+@media (max-width: 992px) {
+  .urp-below-hero { grid-template-columns: 1fr !important; }
+  .urp-right-col  { order: -1; }
+  .urp-booking-row { flex-wrap: wrap; gap: 10px; }
+  .urp-share-banner { flex-direction: column; align-items: flex-start; }
+  .urp-feedback-banner { flex-direction: column; align-items: flex-start; }
+}

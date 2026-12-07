@@ -1,0 +1,148 @@
+/* ─── UserProfileChip Dropdown ───────────────────────────────── */
+
+.upc-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Chevron rotation when open */
+.udh-chip-chevron {
+  transition: transform 0.2s ease;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.udh-chip-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Active state for open chip */
+.udh-profile-chip.is-open {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ─── Dropdown ─────────────────────────────────────────────── */
+.upc-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.08),
+    0 12px 30px -4px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 9999;
+  overflow: hidden;
+  animation: upc-pop-in 0.15s ease;
+}
+
+@keyframes upc-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─── Dropdown header ──────────────────────────────────────── */
+.upc-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+}
+
+.upc-dropdown-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00A86B, #14B8A6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.upc-dropdown-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.upc-dropdown-userinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+.upc-dropdown-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.upc-dropdown-email {
+  font-size: 0.75rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Divider ──────────────────────────────────────────────── */
+.upc-dropdown-divider {
+  height: 1px;
+  background: #f1f5f9;
+  margin: 0;
+}
+
+/* ─── Dropdown items ───────────────────────────────────────── */
+.upc-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  text-align: left;
+  transition: background 0.12s, color 0.12s;
+}
+.upc-dropdown-item:hover {
+  background: #f8fafc;
+  color: #00A86B;
+}
+.upc-dropdown-item svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+.upc-dropdown-item:hover svg {
+  opacity: 1;
+}
+
+/* Logout */
+.upc-dropdown-item--logout {
+  color: #ef4444;
+}
+.upc-dropdown-item--logout:hover {
+  background: #fff5f5;
+  color: #dc2626;
+}

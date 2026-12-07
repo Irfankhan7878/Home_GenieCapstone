@@ -1,0 +1,610 @@
+/* ═══════════════════════════════════════════════════════════
+   MY BOOKINGS PAGE STYLES (EXACT USER SCREENSHOT DESIGN)
+═══════════════════════════════════════════════════════════ */
+
+.ubp-root {
+  min-height: 100vh;
+}
+
+/* ── Top Bar: Filter Tabs + Search Bookings Input ── */
+.ubp-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+/* Filter Tabs */
+.ubp-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ubp-tab-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.ubp-tab-btn:hover {
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.ubp-tab-btn--active {
+  background: #e8f5e9;
+  color: #1b6b3a;
+  border-color: #c8e6c9;
+  font-weight: 700;
+}
+
+/* Search Box */
+.ubp-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 7px 14px;
+  width: 260px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+  transition: border-color 0.15s ease;
+}
+
+.ubp-search-box:focus-within {
+  border-color: #1b6b3a;
+  box-shadow: 0 0 0 3px rgba(27, 107, 58, 0.1);
+}
+
+.ubp-search-input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 0.82rem;
+  font-family: 'Inter', sans-serif;
+  color: #1e293b;
+  width: 100%;
+}
+
+.ubp-search-input::placeholder {
+  color: #94a3b8;
+}
+
+
+/* ── Bookings Cards List ── */
+.ubp-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ubp-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.ubp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(27, 107, 58, 0.07);
+}
+
+/* Left Image Thumbnail */
+.ubp-card-thumb {
+  width: 110px;
+  height: 95px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.ubp-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.ubp-thumb-icon {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Middle Content */
+.ubp-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.ubp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ubp-card-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.ubp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Status Pill */
+.ubp-status-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Dots menu button & Dropdown Popup */
+.ubp-dots-menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.ubp-dots-btn {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: #64748b;
+  cursor: pointer;
+  padding: 2px 6px;
+  line-height: 1;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.ubp-dots-btn:hover {
+  color: #1e293b;
+  background-color: #f1f5f9;
+}
+
+.ubp-dots-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 200px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  padding: 6px 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.ubp-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  background: transparent;
+  border: none;
+  color: #334155;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ubp-dropdown-item:hover {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+/* Worker Name & Rating */
+.ubp-worker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 2px 0 4px 0;
+}
+
+.ubp-worker-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.ubp-worker-rating {
+  font-size: 0.78rem;
+  color: #1e293b;
+  font-weight: 700;
+}
+
+.ubp-star {
+  color: #f59e0b;
+}
+
+.ubp-rev {
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Meta Rows (Date, Time, Location) */
+.ubp-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+
+.ubp-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Right Side: Price + Buttons */
+.ubp-card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 170px;
+  flex-shrink: 0;
+}
+
+.ubp-price-display {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f291e;
+}
+
+.ubp-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ubp-btn-secondary {
+  background: #ffffff;
+  border: 1px solid #00875a;
+  color: #00875a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ubp-btn-secondary:hover {
+  background: #e6f4ea;
+}
+
+.ubp-btn-primary {
+  background: #00875a;
+  border: 1px solid #00875a;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ubp-btn-primary:hover {
+  background: #00704a;
+}
+
+
+/* ═══════════════════════════════════════════════════════════
+   RIGHT COLUMN CARDS (BOOKING SUMMARY + NEED HELP + SAFE HOMES)
+═══════════════════════════════════════════════════════════ */
+
+/* 1. Booking Summary Card */
+.ubp-summary-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ubp-summary-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ubp-summary-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0;
+}
+
+.ubp-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ubp-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #334155;
+}
+
+.ubp-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.ubp-summary-val {
+  font-weight: 800;
+  color: #0f291e;
+}
+
+
+/* 2. Need Help Card */
+.ubp-help-card {
+  background: #edf7f2;
+  border: 1px solid #d4ebd9;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ubp-help-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ubp-help-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ubp-help-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f291e;
+  margin: 0;
+}
+
+.ubp-help-sub {
+  font-size: 0.76rem;
+  color: #475569;
+  margin: 3px 0 0 0;
+  line-height: 1.35;
+}
+
+.ubp-help-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #00875a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 8px 16px;
+  border-radius: 24px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.ubp-help-btn:hover {
+  background: #00875a;
+  color: #ffffff;
+  border-color: #00875a;
+}
+
+
+/* Escrow Badges & Verification UI */
+.ubp-escrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-top: 6px;
+  width: fit-content;
+}
+
+.ubp-escrow-pill.is-held {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.ubp-escrow-pill.is-released {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.ubp-escrow-pill.is-refunded {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+}
+
+.ubp-escrow-action-banner {
+  background: linear-gradient(135deg, #fefce8 0%, #fffbeb 100%);
+  border: 1px solid #fde047;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ubp-escrow-action-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ubp-escrow-alert-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.ubp-escrow-alert-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #854d0e;
+}
+
+.ubp-escrow-alert-desc {
+  margin: 2px 0 0 0;
+  font-size: 0.77rem;
+  color: #713f12;
+  line-height: 1.35;
+}
+
+.ubp-escrow-confirm-btn {
+  background: #15803d;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+}
+
+.ubp-escrow-confirm-btn:hover {
+  background: #166534;
+  transform: translateY(-1px);
+}
+
+.ubp-escrow-waiting-banner {
+  background: #f0fdf4;
+  border: 1px dashed #86efac;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-top: 10px;
+  font-size: 0.77rem;
+  color: #166534;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ubp-toast-alert {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #064e3b;
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 99999;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@media (max-width: 992px) {
+  .ubp-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ubp-card-right {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ubp-top-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ubp-search-box {
+    width: 100%;
+  }
+  .ubp-escrow-action-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ubp-escrow-confirm-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+

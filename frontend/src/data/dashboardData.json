@@ -1,0 +1,202 @@
+{
+  "stats": {
+    "newRequests": { "count": 12, "trend": "+3 today", "color": "green" },
+    "pendingAssignment": { "count": 5, "trend": "Needs attention", "color": "orange" },
+    "activeServices": { "count": 8, "trend": "In progress", "color": "blue" },
+    "completedServices": { "count": 124, "trend": "+12 this month", "color": "green" },
+    "availableWorkers": { "count": 18, "trend": "of 25 workers", "color": "blue" }
+  },
+  "serviceRequests": [
+    {
+      "id": "KMK1024",
+      "service": "Plumbing",
+      "customer": "Raj Kumar",
+      "location": "Sector 22",
+      "distance": "2.4 km away",
+      "requestedDate": "Today",
+      "requestedTime": "4:00 PM",
+      "urgency": "Normal",
+      "status": "Unassigned"
+    },
+    {
+      "id": "KMK1025",
+      "service": "Electrical",
+      "customer": "Neha Singh",
+      "location": "Sector 17",
+      "distance": "3.1 km away",
+      "requestedDate": "Today",
+      "requestedTime": "5:30 PM",
+      "urgency": "Emergency",
+      "status": "Unassigned"
+    },
+    {
+      "id": "KMK1026",
+      "service": "Cleaning",
+      "customer": "Arjun Mehta",
+      "location": "Sector 35",
+      "distance": "4.2 km away",
+      "requestedDate": "Tomorrow",
+      "requestedTime": "10:00 AM",
+      "urgency": "Normal",
+      "status": "Assigned"
+    },
+    {
+      "id": "KMK1027",
+      "service": "Carpentry",
+      "customer": "Priya Sharma",
+      "location": "Sector 11",
+      "distance": "1.8 km away",
+      "requestedDate": "Tomorrow",
+      "requestedTime": "11:00 AM",
+      "urgency": "Normal",
+      "status": "Unassigned"
+    }
+  ],
+  "emergencyRequests": [
+    {
+      "id": "E1",
+      "service": "Electrical Failure",
+      "distance": "1.2 km away",
+      "requirement": "Electrician required",
+      "urgencyTag": "Immediate",
+      "icon": "zap"
+    },
+    {
+      "id": "E2",
+      "service": "Water Leakage",
+      "distance": "2.8 km away",
+      "requirement": "Plumber required",
+      "urgencyTag": "Urgent",
+      "icon": "droplet"
+    }
+  ],
+  "workers": [
+    {
+      "id": "W1",
+      "name": "Rahul Kumar",
+      "role": "Electrician",
+      "rating": "4.8",
+      "status": "Available",
+      "image": "https://i.pravatar.cc/150?img=11",
+      "experience": "5 years",
+      "currentAssignment": "-"
+    },
+    {
+      "id": "W2",
+      "name": "Amit Sharma",
+      "role": "Plumber",
+      "rating": "4.7",
+      "status": "Available",
+      "image": "https://i.pravatar.cc/150?img=12",
+      "experience": "7 years",
+      "currentAssignment": "-"
+    },
+    {
+      "id": "W3",
+      "name": "Sita Devi",
+      "role": "Cleaner",
+      "rating": "4.9",
+      "status": "Available",
+      "image": "https://i.pravatar.cc/150?img=5",
+      "experience": "4 years",
+      "currentAssignment": "-"
+    },
+    {
+      "id": "W4",
+      "name": "Suresh Kumar",
+      "role": "Carpenter",
+      "rating": "4.6",
+      "status": "Busy",
+      "image": "https://i.pravatar.cc/150?img=14",
+      "experience": "6 years",
+      "currentAssignment": "Carpentry - Sector 17"
+    },
+    {
+      "id": "W5",
+      "name": "Ramesh Singh",
+      "role": "Painter",
+      "rating": "4.5",
+      "status": "Available",
+      "image": "https://i.pravatar.cc/150?img=33",
+      "experience": "3 years",
+      "currentAssignment": "-"
+    },
+    {
+      "id": "W6",
+      "name": "Anita Kumar",
+      "role": "Cleaner",
+      "rating": "4.8",
+      "status": "Available",
+      "image": "https://i.pravatar.cc/150?img=9",
+      "experience": "5 years",
+      "currentAssignment": "-"
+    },
+    {
+      "id": "W7",
+      "name": "Manoj Yadav",
+      "role": "Driver",
+      "rating": "4.9",
+      "status": "Busy",
+      "image": "https://i.pravatar.cc/150?img=53",
+      "experience": "8 years",
+      "currentAssignment": "Driving - Sector 22"
+    },
+    {
+      "id": "W8",
+      "name": "Priya Verma",
+      "role": "Caregiver",
+      "rating": "4.7",
+      "status": "Offline",
+      "image": "https://i.pravatar.cc/150?img=49",
+      "experience": "5 years",
+      "currentAssignment": "-"
+    }
+  ],
+  "recentActivity": [
+    {
+      "id": "A1",
+      "user": "Amit Sharma",
+      "action": "accepted a plumbing assignment",
+      "time": "10 minutes ago",
+      "type": "assignment",
+      "image": "https://i.pravatar.cc/150?img=12"
+    },
+    {
+      "id": "A2",
+      "user": "System",
+      "action": "New electrical service request received",
+      "time": "25 minutes ago",
+      "type": "request",
+      "image": ""
+    },
+    {
+      "id": "A3",
+      "user": "Rahul Kumar",
+      "action": "started a service",
+      "time": "1 hour ago",
+      "type": "start",
+      "image": "https://i.pravatar.cc/150?img=11"
+    },
+    {
+      "id": "A4",
+      "user": "System",
+      "action": "Cleaning service completed",
+      "time": "2 hours ago",
+      "type": "complete",
+      "image": ""
+    },
+    {
+      "id": "A5",
+      "user": "System",
+      "action": "Payment of ₹800 received",
+      "time": "3 hours ago",
+      "type": "payment",
+      "image": ""
+    }
+  ],
+  "impactStats": {
+    "workers": 25,
+    "servicesCompleted": "500+",
+    "averageRating": 4.8
+  }
+}

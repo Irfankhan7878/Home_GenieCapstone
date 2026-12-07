@@ -1,0 +1,27 @@
+# Local secrets for Cloudflare Workers (Wrangler loads .dev.vars during `wrangler dev`)
+# Copy this file to `.dev.vars` and fill in your actual values. NEVER commit `.dev.vars`.
+
+# Required: Neon Serverless PostgreSQL connection string
+DATABASE_URL="postgresql://neondb_owner:YOUR_PASSWORD@YOUR_NEON_HOST.aws.neon.tech/neondb?sslmode=require"
+
+# Required: Secret key used for signing and verifying JWT tokens (use a strong random string)
+JWT_SECRET="replace-with-strong-random-jwt-secret"
+
+# Application environment ("development" | "production")
+ENVIRONMENT="development"
+
+# Optional: Upstash Redis REST credentials (falls back to in-memory store if omitted)
+UPSTASH_REDIS_REST_URL="https://YOUR_DB_NAME.upstash.io"
+UPSTASH_REDIS_REST_TOKEN="YOUR_UPSTASH_REDIS_REST_TOKEN"
+
+# Optional: Resend API key for password reset emails
+RESEND_API_KEY="re_your_resend_api_key"
+
+# Optional: Cloudinary server-side credentials
+CLOUDINARY_CLOUD_NAME="your-cloud-name"
+CLOUDINARY_API_KEY="your-cloudinary-api-key"
+CLOUDINARY_API_SECRET="your-cloudinary-api-secret"
+
+# Required only when running seed/migration scripts (apply-admin-migration.mjs / apply-police-migration.mjs)
+ADMIN_SEED_PASSWORD="replace-with-strong-admin-password"
+POLICE_SEED_PASSWORD="replace-with-strong-police-password"
